@@ -37,7 +37,7 @@ async def add_task(task: Task):
 @app.get("/task")
 async def get_all_tasks(status: Optional[str] = None):
     if status:
-        return [task for task in tasks if task.status == status]
+        return [task for task in tasks if task.status == status.lower()]
     return tasks
 
 @app.get("/task/{task_id}")
